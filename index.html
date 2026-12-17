@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finances">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="robots" content="noindex,nofollow">
@@ -14,21 +19,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <!--
-  tasteskill deal: kind software (fintech) · palette lunar-grey-bronze · type epilogue (Epilogue + JetBrains Mono) · radius sharp
+  tasteskill deal: kind software (fintech) · palette: the owner's own blue and green (was lunar-grey-bronze) · type epilogue (Epilogue + JetBrains Mono) · radius sharp
   Adapted for an installed app, not a marketing page: no hero section, photographs, moments or scroll sections.
 -->
 <style>
 :root{
-  --p-bg:#111111; --p-surface:#1c1c1c; --p-raised:#242424; --p-ink:#f2f2f2; --p-muted:#8f8f8f;
-  --p-line:#2c2c2c; --p-accent:#a08672; --p-accent-ink:#111111; --p-accent-soft:#2a2420;
-  --p-up:#8fa68e; --p-down:#d08a7a;
+  /* Brand colours from the first version (Apple-style blue, green), contrast checked */
+  --p-bg:#f5f5f7; --p-surface:#ffffff; --p-raised:#eceef2; --p-ink:#1d1d1f; --p-muted:#6e6e73;
+  --p-line:#e8e8ed; --p-accent:#0071e3; --p-accent-ink:#ffffff; --p-accent-soft:#e8f1fd;
+  --p-up:#248a3d; --p-down:#c93434; --p-third:#8ec1f5;
+  --p-glass:rgba(255,255,255,.86); --p-hover:#dfe3ea; --p-target:#a9c9ef;
+  --p-sk1:#eceef2; --p-sk2:#f7f8fa; --wave-top:#cfe5ff; --wave-bottom:#f3f8ff; --wave-line:#7fb8f5;
   --font-display:"Epilogue",system-ui,sans-serif;
   --font-text:"Epilogue",system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --r-s:4px; --r-m:6px;
   --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:dark;
+  color-scheme:light dark;
 }
+@media(prefers-color-scheme:dark){:root{
+  --p-bg:#0f1115; --p-surface:#181b21; --p-raised:#23272f; --p-ink:#f2f4f7; --p-muted:#8d94a0;
+  --p-line:#262a32; --p-accent:#3d8bfd; --p-accent-ink:#0b0d12; --p-accent-soft:#15233a;
+  --p-up:#5cc489; --p-down:#f08a8a; --p-third:#9cc8f7;
+  --p-glass:rgba(24,27,33,.86); --p-hover:#2c313b; --p-target:#2f4d75;
+  --p-sk1:#1d2027; --p-sk2:#262a32; --wave-top:#1d3a63; --wave-bottom:#151b25; --wave-line:#3d8bfd;
+}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--p-bg);color:var(--p-ink)}
 body{font-family:var(--font-text);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -54,9 +69,9 @@ button{font:inherit;color:inherit}
 .heroValue{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:400;letter-spacing:-.05em;font-size:clamp(44px,13vw,68px);line-height:1;margin:12px 0 14px;white-space:nowrap}
 .water{position:relative;height:132px;margin:18px -20px 0;overflow:hidden;border-top:1px solid var(--p-line)}
 .water svg{position:absolute;inset:0;width:100%;height:100%}
-.waterLine{fill:none;stroke:var(--p-accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.waterLine{fill:none;stroke:var(--wave-line);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .fill{fill:url(#waterFill)}
-.waterCaption{position:absolute;left:20px;bottom:14px;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--p-ink);background:rgba(17,17,17,.72);border-radius:var(--r-s);padding:6px 9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.waterCaption{position:absolute;left:20px;bottom:14px;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--p-ink);background:var(--p-glass);border-radius:var(--r-s);padding:6px 9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
 /* Change pills */
 .growthPill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;line-height:1;padding:6px 8px;border-radius:var(--r-s);background:var(--p-raised);color:var(--p-muted);white-space:nowrap}
@@ -73,7 +88,7 @@ button{font:inherit;color:inherit}
 .stack i{display:block;height:100%;width:0;transition:width .6s var(--ease)}
 .stack i:nth-child(1){background:var(--p-accent)}
 .stack i:nth-child(2){background:var(--p-up)}
-.stack i:nth-child(3){background:#c9c2b8}
+.stack i:nth-child(3){background:var(--p-third)}
 .legend{list-style:none;margin:14px 0 0;padding:0}
 .legend li{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:14px}
 .legend li + li{border-top:1px solid var(--p-line)}
@@ -104,7 +119,7 @@ button{font:inherit;color:inherit}
 .note{margin-top:14px;font-size:12px;color:var(--p-muted)}
 
 /* Bottom navigation */
-.bottom{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(280px,calc(100% - 32px));display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:rgba(28,28,28,.86);border:1px solid var(--p-line);border-radius:var(--r-m);backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px);z-index:100}
+.bottom{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(280px,calc(100% - 32px));display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--p-glass);border:1px solid var(--p-line);border-radius:var(--r-m);backdrop-filter:saturate(140%) blur(20px);-webkit-backdrop-filter:saturate(140%) blur(20px);z-index:100}
 .nav{appearance:none;border:0;background:transparent;border-radius:var(--r-s);min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--p-muted);cursor:pointer;transition:background-color .18s var(--ease),color .18s var(--ease),transform .12s var(--ease)}
 .nav svg{width:18px;height:18px}
 .nav:hover{color:var(--p-ink)}
@@ -124,14 +139,14 @@ button{font:inherit;color:inherit}
 #monthScroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;margin-top:16px}
 #monthScroller::-webkit-scrollbar{display:none}
 .chartWrap{position:relative;--t:200px}
-.targetLine{position:absolute;left:20px;right:20px;bottom:calc(24px + var(--t));border-top:1px dashed #4a4038;pointer-events:none}
+.targetLine{position:absolute;left:20px;right:20px;bottom:calc(24px + var(--t));border-top:1px dashed var(--p-target);pointer-events:none}
 .targetLine span{position:absolute;right:0;bottom:4px;font-family:var(--font-mono);font-size:11px;color:var(--p-accent)}
 #monthChart{display:flex;align-items:flex-end;gap:8px;height:250px;width:max-content;padding:0 calc(50% - 28px)}
 .historyMonth{appearance:none;width:56px;min-width:56px;height:250px;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border-radius:var(--r-s)}
 .historyMonth .monthValue{font-family:var(--font-mono);font-size:11px;color:var(--p-ink);white-space:nowrap;margin-bottom:8px;opacity:0;transform:translateY(4px);transition:opacity .18s var(--ease),transform .18s var(--ease)}
 .historyMonth.selected .monthValue{opacity:1;transform:none}
 .historyMonth .monthFill{display:block;width:32px;min-height:12px;background:var(--p-raised);border-radius:2px;transition:background-color .18s var(--ease)}
-.historyMonth:hover .monthFill{background:#333}
+.historyMonth:hover .monthFill{background:var(--p-hover)}
 .historyMonth.selected .monthFill{background:var(--p-accent)}
 .historyMonth .monthLabel{font-size:11px;color:var(--p-muted);margin-top:8px;white-space:nowrap}
 .historyMonth.selected .monthLabel{color:var(--p-ink)}
@@ -143,7 +158,7 @@ button{font:inherit;color:inherit}
 .timelineEmpty{padding:90px 20px;text-align:center;color:var(--p-muted)}
 
 /* Loading */
-.skeleton{color:transparent!important;background:linear-gradient(90deg,#1f1f1f 25%,#2a2a2a 50%,#1f1f1f 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;border-radius:var(--r-s)}
+.skeleton{color:transparent!important;background:linear-gradient(90deg,var(--p-sk1) 25%,var(--p-sk2) 50%,var(--p-sk1) 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;border-radius:var(--r-s)}
 .skeleton *{visibility:hidden}
 .heroValue.skeleton,.timelineAmount.skeleton{width:78%;max-width:380px;height:clamp(44px,13vw,68px)}
 .value.skeleton{width:100%;max-width:140px;height:26px}
@@ -186,7 +201,7 @@ button{font:inherit;color:inherit}
           <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="waterFill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#a08672" stop-opacity=".34"/><stop offset="1" stop-color="#a08672" stop-opacity=".06"/>
+                <stop offset="0" style="stop-color:var(--wave-top)"/><stop offset="1" style="stop-color:var(--wave-bottom)"/>
               </linearGradient>
             </defs>
             <path class="fill" d="M0 103 C120 88 190 126 300 108 C420 89 500 88 610 106 C720 124 805 91 930 105 C1040 118 1090 98 1200 110 L1200 220 L0 220Z">
@@ -223,7 +238,7 @@ button{font:inherit;color:inherit}
         <ul class="legend">
           <li><span style="--dot:var(--p-accent)">Real estate</span><b class="allocPct skeleton" id="realEstatePct" aria-label="Loading"></b></li>
           <li><span style="--dot:var(--p-up)">Cash</span><b class="allocPct skeleton" id="cashPct" aria-label="Loading"></b></li>
-          <li><span style="--dot:#c9c2b8">Investments</span><b class="allocPct skeleton" id="investmentsPct" aria-label="Loading"></b></li>
+          <li><span style="--dot:var(--p-third)">Investments</span><b class="allocPct skeleton" id="investmentsPct" aria-label="Loading"></b></li>
         </ul>
       </section>
     </div>
